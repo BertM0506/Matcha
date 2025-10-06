@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayo Minum Matcha Bareng 🍵</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .gradient-background {
+      background: linear-gradient(180deg, #b2f5ea 0%, #d6f5e8 50%, #ffffff 100%);
+    }
+
+    .bounce2 {
+      animation: bounce2 2s ease infinite;
+    }
+
+    @keyframes bounce2 {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-20px);
+      }
+      60% {
+        transform: translateY(-10px);
+      }
+    }
+  </style>
+</head>
+
+<body class="gradient-background">
+<audio autoplay loop>
+  <source src="./laguku.mp3" type="audio/mpeg" />
+</audio>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const audio = document.querySelector('audio');
+    audio.volume = 0.5; // atur volume (0.0 = mute, 1.0 = max)
+    const playAudio = () => {
+      audio.play().catch(() => {});
+      document.removeEventListener('click', playAudio);
+    };
+    document.addEventListener('click', playAudio);
+  });
+</script>
+
+
+  <div class="flex items-center justify-center h-screen">
+    <div class="flex flex-col items-center p-4">
+      <img id="imageDisplay" src="./images/image1.gif" alt="Cute matcha" class="rounded-md h-[300px]" style="object-fit: cover;" />
+      <h2 id="matchaQuestion" class="text-4xl font-bold italic text-[#2f855a] my-4 text-center">
+        Mau minum matcha bareng aku? 🍵
+      </h2>
+      <div class="flex gap-4 pt-[20px] items-center" id="responseButtons">
+        <button
+          id="yesButton"
+          class="bounce2 inline-flex items-center justify-center whitespace-nowrap rounded-md text-[20px] font-medium disabled:pointer-events-none disabled:opacity-50 hover:bg-green-400 min-h-12 min-w-[75px] px-4 py-2 bg-green-500 text-white transition">
+          Iyaaa 💚
+        </button>
+        <button
+          id="noButton"
+          class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-[20px] font-medium transition disabled:pointer-events-none disabled:opacity-50 hover:bg-red-700 h-12 min-w-[75px] w-auto px-4 py-2 bg-red-500 text-white">
+          Enggak 😢
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import confetti from "https://cdn.skypack.dev/canvas-confetti";
+
+    const yesButton = document.getElementById("yesButton");
+    const noButton = document.getElementById("noButton");
+    const imageDisplay = document.getElementById("imageDisplay");
+    const matchaQuestion = document.getElementById("matchaQuestion");
+    const responseButtons = document.getElementById("responseButtons");
+
+    let noClickCount = 0;
+    let buttonHeight = 48;
+    let buttonWidth = 80;
+    let fontSize = 20;
+
+    const imagePaths = [
+      "./images/image1.gif",
+      "./images/image2.gif",
+      "./images/image3.gif",
+      "./images/image4.gif",
+      "./images/image5.gif",
+      "./images/image6.gif",
+      "./images/image7.gif"
+    ];
+
+    noButton.addEventListener("click", function () {
+      if (noClickCount < 6) {
+        noClickCount++;
+        imageDisplay.src = imagePaths[noClickCount] || imagePaths[6];
+        buttonHeight += 35;
+        buttonWidth += 35;
+        fontSize += 25;
+
+        yesButton.style.height = `${buttonHeight}px`;
+        yesButton.style.width = `${buttonWidth}px`;
+        yesButton.style.fontSize = `${fontSize}px`;
+
+        const texts = [
+          "Enggak 😢",
+          "Yakin banget nih?",
+          "Ayo lah, cuma matcha 😭",
+          "Pleaseee...",
+          "Aku seduhin spesial loh 🍵",
+          "Masa nolak matcha?",
+          "Nanti aku seduhin hangat~ ☕"
+        ];
+
+        noButton.textContent = texts[noClickCount];
+      }
+    });
+
+    yesButton.addEventListener("click", () => {
+      imageDisplay.src = "./images/image7.gif";
+      matchaQuestion.textContent = "Yay! nanti kita belii yaaa~ 💚";
+      responseButtons.style.display = "none";
+      confetti();
+    });
+  </script>
+</body>
+</html>
